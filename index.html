@@ -49,10 +49,11 @@ h1 .c{display:inline-block}
 .lead{max-width:540px;margin:28px 0 36px;font-size:clamp(16px,2vw,19px);color:var(--dim)}
 .cta{display:flex;flex-wrap:wrap;gap:14px}
 .stats{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);padding:4px}
-.stats div{padding:22px 10px;text-align:center}
-.stats div+div{border-left:1px solid var(--line)}
+.stats .m{padding:22px 10px;text-align:center;background:none;border:0;color:inherit;font:inherit;cursor:pointer;transition:background .3s}
+.stats .m:hover{background:rgba(217,183,110,.08)}
+.stats .m+.m{border-left:1px solid var(--line)}
 .stats b{display:block;font:500 clamp(34px,6vw,60px)/1 var(--serif);color:var(--gd)}
-.stats span{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
+.stats .m span{display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--dim)}
 
 .mq{border-block:1px solid var(--line);overflow:hidden;white-space:nowrap;padding:18px 0;background:rgba(255,255,255,.015)}
 .mq div{display:inline-block;animation:mq 38s linear infinite;font:italic 500 clamp(20px,3.4vw,30px) var(--serif);color:var(--dim)}
@@ -93,8 +94,34 @@ footer{padding:34px 22px calc(34px + env(safe-area-inset-bottom));text-align:cen
 .wa{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:60;width:58px;height:58px;border-radius:50%;display:grid;place-items:center}
 .wa svg{width:26px;height:26px;fill:var(--gd)}
 @media(max-width:860px){nav .l{display:none}.bento{grid-template-columns:1fr 1fr}.t1,.t6{grid-column:span 2}.t2,.t3,.t4,.t5{grid-column:span 1}.tile{padding:22px;min-height:210px}}
-@media(max-width:520px){.bento{grid-template-columns:1fr}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1}.hero{padding:110px 18px 40px}.stats div{padding:16px 4px}}
+@media(max-width:520px){.bento{grid-template-columns:1fr}.t1,.t2,.t3,.t4,.t5,.t6{grid-column:span 1}.hero{padding:110px 18px 40px}.stats .m{padding:16px 4px}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+
+#bar{position:fixed;top:0;left:0;height:2px;width:100%;z-index:80;transform-origin:0 50%;transform:scaleX(var(--p2,0));background:linear-gradient(90deg,var(--em),var(--gd))}
+.hero video{transform:translate3d(0,calc(var(--sy,0)*.28px),0) scale(calc(1.02 + var(--p,0)*.22));will-change:transform}
+.hi{transform:translate3d(0,calc(var(--sy,0)*-.2px),0);opacity:calc(1 - var(--p,0)*1.25);will-change:transform,opacity}
+#dust{transform:translate3d(0,calc(var(--sy,0)*.12px),0)}
+.hero::after{opacity:calc(.85 + var(--p,0)*.15)}
+[data-k]{cursor:pointer}
+.hint{display:inline-flex;align-items:center;gap:8px;margin-top:14px;font-size:11px;letter-spacing:.2em;text-transform:uppercase;color:var(--gd);opacity:.85}
+.hint::after{content:"\2192";transition:transform .3s}
+[data-k]:hover .hint::after{transform:translateX(6px)}
+.md{position:fixed;inset:0;z-index:100;display:none;place-items:center;padding:16px;background:rgba(3,8,13,.72);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.md.on{display:grid}
+.md .box{width:min(920px,100%);max-height:92svh;overflow:auto;padding:14px;border-radius:30px}
+.md .stage{position:relative;border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:#0a1a26}
+.md .stage img{width:100%;height:100%;object-fit:cover;display:block}
+.md .tag{position:absolute;left:14px;top:14px;font-size:10px;letter-spacing:.2em;text-transform:uppercase;padding:6px 12px;border-radius:99px;background:rgba(6,13,20,.6);color:var(--gd);border:1px solid var(--line)}
+.md .ar{position:absolute;top:50%;width:46px;height:46px;margin-top:-23px;border-radius:50%;border:1px solid var(--line);background:rgba(6,13,20,.55);color:#fff;font-size:22px;cursor:pointer;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.md .pv{left:12px}.md .nx{right:12px}
+.md .x{position:absolute;right:12px;top:12px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:rgba(6,13,20,.6);color:#fff;font-size:20px;cursor:pointer}
+.md .th{display:flex;gap:10px;margin:12px 0 4px;overflow:auto}
+.md .th img{width:88px;height:58px;object-fit:cover;border-radius:12px;cursor:pointer;opacity:.5;border:1px solid transparent;transition:.3s}
+.md .th img.on{opacity:1;border-color:var(--gd)}
+.md .tx{padding:14px 12px 10px;display:flex;flex-wrap:wrap;gap:14px 28px;align-items:end;justify-content:space-between}
+.md .tx h3{font:500 clamp(28px,5vw,44px)/1.05 var(--serif)}
+.md .tx p{color:var(--dim);max-width:520px;margin-top:6px;font-size:15px}
+@media(max-width:520px){.md .stage{aspect-ratio:4/3}.md .th img{width:70px;height:48px}}
 </style>
 </head>
 <body>
@@ -109,7 +136,7 @@ footer{padding:34px 22px calc(34px + env(safe-area-inset-bottom));text-align:cen
     <h1 id="h1">Where the <em>Cyber City</em> will be.</h1>
     <p class="lead rv">Secure a 300sqm stand with title deeds in a fast-developing smart city destination. Invest smart. Live better.</p>
     <div class="cta rv"><a class="btn gold mag" href="#visit">Book a site viewing</a><a class="btn ghost" href="#estate">Explore the estate</a></div>
-    <div class="stats glass rv"><div><b data-n="300">0</b><span>sqm stands</span></div><div><b data-n="20">0</b><span>proposed plans</span></div><div><b data-n="10">0</b><span>hectares solar</span></div></div>
+    <div class="stats glass rv"><button class="m" data-k="sqm"><b data-n="300">0</b><span>sqm stands</span></button><button class="m" data-k="plans"><b data-n="20">0</b><span>proposed plans</span></button><button class="m" data-k="solar"><b data-n="10">0</b><span>hectares solar</span></button></div>
   </div>
 </header>
 
@@ -125,12 +152,12 @@ footer{padding:34px 22px calc(34px + env(safe-area-inset-bottom));text-align:cen
   <p class="kick rv">The estate</p>
   <h2 class="rv">Everything a modern <em>community</em> needs.</h2>
   <div class="bento">
-    <article class="glass tile t1 rv tilt"><span class="n">01</span><div class="big">300<small style="font-size:.25em;letter-spacing:.2em"> SQM</small></div><h3>Stands with title deeds</h3><p>Generous residential stands, each with title deeds. Transparency and legitimacy you can trust.</p></article>
-    <article class="glass tile t2 rv tilt"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>10 ha solar plant</h3><p>Land reserved for clean energy for the whole community.</p></article>
-    <article class="glass tile t3 rv tilt"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 4-14 15-14 0 10-5 15-13 14zM5 19c2-5 5-8 9-10"/></svg></div><h3>Bio-digestion</h3><p>Eco-friendly waste management.</p></article>
-    <article class="glass tile t4 rv tilt"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Biometric security</h3><p>Advanced access for peace of mind.</p></article>
-    <article class="glass tile t5 rv tilt"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Paperwork aboveboard</h3><p>Every document in order.</p></article>
-    <article class="glass tile t6 rv tilt"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15 14c3 0 5 2 5 5"/></svg></div><h3>Site viewing is allowed</h3><p>Come and walk the land. See the progress for yourself before you decide.</p></article>
+    <article class="glass tile t1 rv tilt" data-k="deeds" role="button" tabindex="0"><span class="n">01</span><div class="big">300<small style="font-size:.25em;letter-spacing:.2em"> SQM</small></div><h3>Stands with title deeds</h3><p>Generous residential stands, each with title deeds. Transparency and legitimacy you can trust.</p></article>
+    <article class="glass tile t2 rv tilt" data-k="solar" role="button" tabindex="0"><span class="n">02</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M19 5l-2 2M7 17l-2 2"/></svg></div><h3>10 ha solar plant</h3><p>Land reserved for clean energy for the whole community.</p></article>
+    <article class="glass tile t3 rv tilt" data-k="bio" role="button" tabindex="0"><span class="n">03</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 4-14 15-14 0 10-5 15-13 14zM5 19c2-5 5-8 9-10"/></svg></div><h3>Bio-digestion</h3><p>Eco-friendly waste management.</p></article>
+    <article class="glass tile t4 rv tilt" data-k="sec" role="button" tabindex="0"><span class="n">04</span><div class="ic"><svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.500 8-8 9-4.500-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></svg></div><h3>Biometric security</h3><p>Advanced access for peace of mind.</p></article>
+    <article class="glass tile t5 rv tilt" data-k="paper" role="button" tabindex="0"><span class="n">05</span><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="18" rx="2"/><path d="M9 8h6M9 12h6M9 16h4"/></svg></div><h3>Paperwork aboveboard</h3><p>Every document in order.</p></article>
+    <article class="glass tile t6 rv tilt" data-k="view" role="button" tabindex="0"><span class="n">06</span><div class="ic"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><circle cx="17" cy="9" r="2.500"/><path d="M3 20c0-3.500 2.500-6 6-6s6 2.500 6 6M15 14c3 0 5 2 5 5"/></svg></div><h3>Site viewing is allowed</h3><p>Come and walk the land. See the progress for yourself before you decide.</p></article>
   </div>
 </div></section>
 
@@ -156,6 +183,8 @@ footer{padding:34px 22px calc(34px + env(safe-area-inset-bottom));text-align:cen
 <footer>© Nyabira Springvalley · Invest smart. Live better.</footer>
 <a class="glass wa" aria-label="WhatsApp" href="https://wa.me/263772837285?text=Hi%20Mercy%2C%20I%27m%20interested%20in%20a%20stand%20at%20Nyabira%20Springvalley."><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 00-8.6 15L2 22l5.2-1.4A10 10 0 1012 2zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1.1.1-3.6-.9-3-1.3-4.9-4.3-5-4.5-.2-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.4.1.6-.1l.8-1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.3.1.2.1.7-.1 1.3z"/></svg></a>
 
+<div id="bar"></div>
+<div class="md" id="md" role="dialog" aria-modal="true"><div class="glass box"><button class="x" aria-label="Close">✕</button><div class="stage"><img id="mi" alt=""><span class="tag">Preview image</span><button class="ar pv" aria-label="Previous">‹</button><button class="ar nx" aria-label="Next">›</button></div><div class="th" id="mt"></div><div class="tx"><div><h3 id="mh"></h3><p id="mp"></p></div><a class="btn gold" href="https://wa.me/263772837285?text=Hi%20Mercy%2C%20I%27d%20like%20to%20know%20more%20about%20Nyabira%20Springvalley.">Enquire</a></div></div></div>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/animejs/3.2.1/anime.min.js"></script>
 <script>
 (function(){
@@ -183,6 +212,28 @@ var cv=document.getElementById('dust'),x=cv.getContext('2d'),P=[],W,H,N=matchMed
 function rs(){W=cv.width=cv.offsetWidth;H=cv.height=cv.offsetHeight}rs();addEventListener('resize',rs);
 for(var i=0;i<N;i++)P.push({x:Math.random(),y:Math.random(),r:Math.random()*1.6+.3,s:Math.random()*.0004+.00008,a:Math.random()*.6+.15});
 (function f(){x.clearRect(0,0,W,H);P.forEach(function(p){p.y-=p.s;p.x+=Math.sin(p.y*9+p.r)*.0002;if(p.y<0){p.y=1;p.x=Math.random()}x.beginPath();x.arc(p.x*W,p.y*H,p.r,0,6.28);x.fillStyle='rgba(217,183,110,'+p.a+')';x.fill()});if(!rm)requestAnimationFrame(f)})();
+
+/* scroll-driven hero + progress */
+var tk=0,root=document.documentElement;
+function sc(){tk=0;var y=scrollY,hh=innerHeight;root.style.setProperty('--sy',y.toFixed(1));root.style.setProperty('--p',Math.min(y/hh,1).toFixed(3));root.style.setProperty('--p2',(y/Math.max(1,document.body.scrollHeight-hh)).toFixed(3))}
+if(!rm){addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(sc)},{passive:true});sc()}
+/* click-through galleries (replace image paths below when photos are approved) */
+var G={
+sqm:{t:'300sqm stands',d:'Generous residential stands, every one with title deeds.',i:['img/estate1.jpg','img/aerial.jpg','img/gate.jpg']},
+plans:{t:'20 proposed plans',d:'Planned layouts prepared for the estate, with works already in progress.',i:['img/aerial.jpg','img/estate4.jpg','img/estate8.jpg']},
+solar:{t:'10 hectares for solar',d:'Land reserved for a solar plant that brings sustainable, clean energy to the community.',i:['img/solar.jpg','img/estate8.jpg']},
+deeds:{t:'Stands with title deeds',d:'300sqm stands with title deeds. Transparency and legitimacy you can trust.',i:['img/gate.jpg','img/estate1.jpg']},
+bio:{t:'Bio-digestion',d:'Eco-friendly waste management for a cleaner estate.',i:['img/biogas.jpg','img/estate4.jpg']},
+sec:{t:'Biometric security',d:'Advanced biometric access for maximum security and peace of mind.',i:['img/gate.jpg','img/estate4.jpg']},
+paper:{t:'Paperwork aboveboard',d:'Every document in order, so you can buy with confidence.',i:['img/gate.jpg','img/estate1.jpg']},
+view:{t:'Site viewing is allowed',d:'Come and walk the land. See the progress for yourself before you decide.',i:['img/road.jpg','img/aerial.jpg','img/estate8.jpg']}};
+var md=document.getElementById('md'),mi=document.getElementById('mi'),mt=document.getElementById('mt'),cur=null,ix=0;
+function show(n){ix=(n+cur.i.length)%cur.i.length;mi.src=cur.i[ix];$('img',mt).forEach(function(t,j){t.classList.toggle('on',j==ix)});if(A&&!rm)A({targets:mi,opacity:[.2,1],scale:[1.04,1],duration:700,easing:'easeOutExpo'})}
+function open(k){cur=G[k];if(!cur)return;document.getElementById('mh').textContent=cur.t;document.getElementById('mp').textContent=cur.d;mt.innerHTML=cur.i.map(function(s,j){return '<img src="'+s+'" alt="" data-j="'+j+'">'}).join('');md.classList.add('on');document.body.style.overflow='hidden';show(0);if(A&&!rm)A({targets:'#md .box',translateY:[40,0],opacity:[0,1],duration:700,easing:'easeOutExpo'})}
+function close(){md.classList.remove('on');document.body.style.overflow=''}
+$('[data-k]').forEach(function(el){if(!el.classList.contains('m')){var h=document.createElement('span');h.className='hint';h.textContent='View photos';el.appendChild(h)}el.addEventListener('click',function(){open(el.dataset.k)});el.addEventListener('keydown',function(e){if(e.key=='Enter'||e.key==' '){e.preventDefault();open(el.dataset.k)}})});
+md.addEventListener('click',function(e){var t=e.target;if(t===md||t.classList.contains('x'))close();else if(t.classList.contains('pv'))show(ix-1);else if(t.classList.contains('nx'))show(ix+1);else if(t.dataset&&t.dataset.j!==undefined&&t.tagName=='IMG'&&t.parentNode===mt)show(+t.dataset.j)});
+addEventListener('keydown',function(e){if(!md.classList.contains('on'))return;if(e.key=='Escape')close();if(e.key=='ArrowLeft')show(ix-1);if(e.key=='ArrowRight')show(ix+1)});
 })();
 </script>
 </body>
